@@ -23,7 +23,7 @@ public class WeatherProvider {
 	}
 
 	public String getCurrentWeather(Coordinates p_coordinates) {
-		//to-do
-		return "";
+		long seed = (p_coordinates.getLongitude() * p_coordinates.getLatitude()) + p_coordinates.getHeight();
+		return weather[(int) ((Math.abs(seed) % 4))];
 	}
 }

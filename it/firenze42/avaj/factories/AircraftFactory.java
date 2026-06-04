@@ -5,6 +5,7 @@ import it.firenze42.avaj.aircraft.Helicopter;
 import it.firenze42.avaj.aircraft.JetPlane;
 import it.firenze42.avaj.aircraft.Balloon;
 import it.firenze42.avaj.simulator.Coordinates;
+import it.firenze42.avaj.exceptions.InvalidAircraftTypeException;
 
 // class AircraftFactory <<Singleton>>
 // {
@@ -40,10 +41,9 @@ public class AircraftFactory {
 			case "Balloon":
 				flyable = new Balloon(id, p_name, p_coordinates);
 				break;
-		
+
 			default:
-				// throw new InvalidAircraftTypeException(p_type);
-				break;
+				throw new InvalidAircraftTypeException(p_type);
 		}
 		return flyable;
 	}

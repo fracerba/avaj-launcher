@@ -22,4 +22,16 @@ public class Aircraft extends Flyable{
 	}
 
 	public void updateConditions() {}
+
+	public String getName() {
+		return this.getClass().getSimpleName() + "#" + this.name + "(" + this.id + ")";
+	}
+
+	protected void printLog(String message) {	
+		this.weatherTower.printMessage(this.getName() + ": " + message);
+	}
+
+	protected void printLanding() {
+		this.weatherTower.printMessage(this.getName() + " landing.");
+	}
 }

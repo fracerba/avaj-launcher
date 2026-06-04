@@ -1,3 +1,5 @@
 *.class
 *.png
 *.puml
+sources.txt
+simulation.txt

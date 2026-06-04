@@ -9,13 +9,13 @@ package it.firenze42.avaj.weather;
 import it.firenze42.avaj.simulator.Coordinates;
 
 public class WeatherTower extends Tower {
+	private static WeatherProvider provider = WeatherProvider.getProvider();
+
 	public String getWeather(Coordinates p_coordinates) {
-		//to-do
-		return "";
+		return provider.getCurrentWeather(p_coordinates);
 	}
 
 	public void changeWeather() {
-		//to-do
 		this.conditionChanged();
 	}
 }
