@@ -4,14 +4,6 @@ import java.util.List;
 import java.io.FileWriter;
 import it.firenze42.avaj.aircraft.Flyable;
 
-// class Tower
-// {
-// - List<Flyable*> observers
-// +void register(Flyable* p_flyable)
-// +void unregister(Flyable* p_flyable)
-// #void conditionChanged()
-// }
-
 public class Tower {
 	private List<Flyable> observers = new java.util.ArrayList<>();
 	private Logger logger = null;

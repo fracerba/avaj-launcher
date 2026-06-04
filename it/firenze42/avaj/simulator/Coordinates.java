@@ -5,17 +5,6 @@ import it.firenze42.avaj.exceptions.InvalidLatitudeException;
 import it.firenze42.avaj.exceptions.HeightTooHighException;
 import it.firenze42.avaj.exceptions.HeightTooLowException;
 
-// class Coordinates
-// {
-// -int longitude
-// -int latitude
-// -int height
-// ~Coordinates(int p_longitude, int p_latitude, int p_height)
-// +int getLongitude()
-// +int getLatitude()
-// +int getHeight()
-// }
-
 public class Coordinates {
 	private int longitude;
 	private int latitude;

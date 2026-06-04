@@ -1,13 +1,5 @@
 package it.firenze42.avaj.aircraft;
 
-// class Aircraft
-// {
-// #long id
-// #string name
-// #Coordinates coordinates
-// #Aircraft(long p_id, string p_name, Coordinates p_coordinate)
-// }
-
 import it.firenze42.avaj.simulator.Coordinates;
 
 public class Aircraft extends Flyable{

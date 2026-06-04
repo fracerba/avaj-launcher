@@ -6,6 +6,7 @@ run:
 	java it.firenze42.avaj.simulator.Simulator scenarios/scenario1.txt
 
 clean:
-	rm -f *.class sources.txt
+	find it/* -name "*.class" -type f -delete
+	rm -f sources.txt
 
 re: clean all

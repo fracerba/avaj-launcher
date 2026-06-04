@@ -7,11 +7,6 @@ import it.firenze42.avaj.aircraft.Balloon;
 import it.firenze42.avaj.simulator.Coordinates;
 import it.firenze42.avaj.exceptions.InvalidAircraftTypeException;
 
-// class AircraftFactory <<Singleton>>
-// {
-// +Flyable* newAircraft(string p_type, string p_name, Coordinates p_coordinates)
-// }
-
 public class AircraftFactory {
 	private static AircraftFactory aircraftFactory = null;
 	private long id = 0;

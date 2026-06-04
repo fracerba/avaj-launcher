@@ -1,12 +1,5 @@
 package it.firenze42.avaj.aircraft;
 
-// abstract Flyable
-// {
-// #WeatherTower weatherTower
-// +abstract void updateConditions()
-// +registerTower(WeatherTower* p_tower)
-// }
-
 import it.firenze42.avaj.weather.WeatherTower;
 
 public abstract class Flyable {

@@ -1,11 +1,5 @@
 package it.firenze42.avaj.aircraft;
 
-// class Balloon
-// {
-// +Balloon(long p_id, string p_name, Coordinates p_coordinate)
-// +void updateConditions()
-// }
-
 import it.firenze42.avaj.simulator.Coordinates;
 import it.firenze42.avaj.exceptions.HeightTooLowException;
 
@@ -20,24 +14,24 @@ public class Balloon extends Aircraft {
 		try {
 			switch (weather) {
 				case "SUN":
+					printLog("Let's enjoy the good weather and take some pics.");
 					this.coordinates.setLongitude(2);
 					this.coordinates.setHeight(4);
-					printLog("Let's enjoy the good weather and take some pics.");
 					break;
 
 				case "RAIN":
-					this.coordinates.setHeight(-5);
 					printLog("Damn you rain! You messed up my balloon.");
+					this.coordinates.setHeight(-5);
 					break;
 
 				case "FOG":
-					this.coordinates.setHeight(-3);
 					printLog("It's foggy. I can't see anything!");
+					this.coordinates.setHeight(-3);
 					break;
 
 				case "SNOW":
-					this.coordinates.setHeight(-15);
 					printLog("It's snowing. We're gonna crash.");
+					this.coordinates.setHeight(-15);
 					break;
 			}
 		} catch (HeightTooLowException e) {

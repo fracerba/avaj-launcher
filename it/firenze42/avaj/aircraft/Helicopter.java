@@ -1,11 +1,5 @@
 package it.firenze42.avaj.aircraft;
 
-// class Helicopter
-// {
-// +Helicopter(long p_id, string p_name, Coordinates p_coordinate)
-// +void updateConditions()
-// }
-
 import it.firenze42.avaj.simulator.Coordinates;
 import it.firenze42.avaj.exceptions.HeightTooLowException;
 
@@ -20,24 +14,24 @@ public class Helicopter extends Aircraft {
 		try {
 			switch (weather) {
 				case "SUN":
+					printLog("This is hot.");
 					this.coordinates.setLongitude(10);
 					this.coordinates.setHeight(2);
-					printLog("This is hot.");
 					break;
 
 				case "RAIN":
-					this.coordinates.setLongitude(5);
 					printLog("It's raining cats and dogs!");
+					this.coordinates.setLongitude(5);
 					break;
 
 				case "FOG":
-					this.coordinates.setLongitude(1);
 					printLog("The fog is thick.");
+					this.coordinates.setLongitude(1);
 					break;
 
 				case "SNOW":
-					this.coordinates.setHeight(-12);
 					printLog("My rotor is going to freeze!");
+					this.coordinates.setHeight(-12);
 					break;
 			}
 		} catch (HeightTooLowException e) {

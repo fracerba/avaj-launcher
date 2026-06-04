@@ -1,0 +1,10 @@
+250
+Balloon B1 436 7856 80
+Balloon B2 8691 5908 66
+Balloon B3 22 22 34
+Helicopter H1 554 363 0
+Helicopter H2 221 13 54
+Helicopter H3 928 218 99
+Helicopter H4 431 323 54
+JetPlane J1 256 453 32
+JetPlane J2 115 924 68

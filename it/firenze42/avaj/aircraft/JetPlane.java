@@ -1,11 +1,5 @@
 package it.firenze42.avaj.aircraft;
 
-// class JetPlane
-// {
-// +JetPlane(long p_id, string p_name, Coordinates p_coordinate)
-// +void updateConditions()
-// }
-
 import it.firenze42.avaj.simulator.Coordinates;
 import it.firenze42.avaj.exceptions.HeightTooLowException;
 
@@ -20,24 +14,24 @@ public class JetPlane extends Aircraft {
 		try {
 			switch (weather) {
 				case "SUN":
+					printLog("Praise the Sun!");
 					this.coordinates.setLatitude(10);
 					this.coordinates.setHeight(2);
-					printLog("Praise the Sun!");
 					break;
 
 				case "RAIN":
-					this.coordinates.setLatitude(5);
 					printLog("It's raining. Better watch out for lightings.");
+					this.coordinates.setLatitude(5);
 					break;
 
 				case "FOG":
-					this.coordinates.setLatitude(1);
 					printLog("We must traverse the fog.");
+					this.coordinates.setLatitude(1);
 					break;
 
 				case "SNOW":
-					this.coordinates.setHeight(-7);
 					printLog("OMG! Winter is coming!");
+					this.coordinates.setHeight(-7);
 					break;
 				
 				default:
