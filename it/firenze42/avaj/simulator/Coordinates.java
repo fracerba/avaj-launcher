@@ -61,9 +61,7 @@ public class Coordinates {
 		this.height += height;
 		if (this.height > 100)
 			this.height = 100;
-		else if (this.height < 0) {
-			this.height = 0;
+		else if (this.height <= 0)
 			throw new HeightTooLowException();
-		}
 	}
 }
