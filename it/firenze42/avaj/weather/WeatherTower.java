@@ -10,6 +10,7 @@ public class WeatherTower extends Tower {
 	}
 
 	public void changeWeather() {
+		provider.nextWeather();
 		this.conditionChanged();
 	}
 }

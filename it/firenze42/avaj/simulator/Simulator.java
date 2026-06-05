@@ -7,6 +7,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import it.firenze42.avaj.factories.AircraftFactory;
 import it.firenze42.avaj.weather.WeatherTower;
+import it.firenze42.avaj.weather.Logger;
 import it.firenze42.avaj.aircraft.Flyable;
 import it.firenze42.avaj.exceptions.InvalidAircraftTypeException;
 
@@ -14,6 +15,18 @@ public class Simulator {
 	private static void printError(String message) {
 		System.out.println("Error: " + message);
 	}
+
+	private static String checkFile(File file) {
+		if (!file.exists())
+			return ("File does not exist.");
+		if (!file.isFile())
+			return ("Not a valid file.");
+		if (!file.canRead())
+			return ("Cannot read file.");
+		if (file.length() == 0)
+			return ("File is empty");
+		return (null);
+	}	
 
 	public static void main(String[] args) {
 		if (args.length != 1) {
@@ -23,20 +36,12 @@ public class Simulator {
 		}
 
 		File file = new File (args[0]);
-		if (!file.exists()) {
-			printError("File does not exist.");
-			return;
-		}
-		if (!file.canRead()) {
-			printError("Cannot read file.");
-			return;
-		}
-		if (file.length() == 0) {
-			printError("File is empty");
+		String error = checkFile(file);
+		if (error != null) {
+			printError(error);
 			return;
 		}
 
-		WeatherTower weatherTower = new WeatherTower();
 		AircraftFactory factory = AircraftFactory.getFactory();
 		long simulations = 0;
 		ArrayList<Flyable> flyables = new ArrayList<>();
@@ -45,8 +50,8 @@ public class Simulator {
 			if (read.hasNextLine()) {
 				try {
 					simulations = Long.parseLong(read.nextLine().trim());
-					if (simulations < 0) {
-						printError("Negative number of simulations.");
+					if (simulations <= 0) {
+						printError("Number of simulations must be a positive number.");
 						return;
 					}
 				} catch (NumberFormatException e) {
@@ -59,7 +64,7 @@ public class Simulator {
 				if (line.isEmpty())
 					continue;
 				try {
-					String[] parts = line.split(" ");
+					String[] parts = line.split("\\s+");
 					if (parts.length != 5) {
 						printError("Invalid scenario line: \"" + line + "\"");
 						return;
@@ -90,17 +95,16 @@ public class Simulator {
 		}
 
 		try (FileWriter writer = new FileWriter("simulation.txt")) {
-			weatherTower.setLogger(writer);
+			WeatherTower weatherTower = new WeatherTower();
+			Logger.getLogger().init(writer);
 			for (Flyable flyable : flyables) {
 				flyable.registerTower(weatherTower);
 			}
 			for (long i = 0; i < simulations; i++) {
 				weatherTower.changeWeather();
 			}
-			weatherTower.closeLogger();
 		} catch (IOException e) {
 			System.out.println("Error creating simulation file: " + e.getMessage());
-			return;
 		}
 		return;
 	}

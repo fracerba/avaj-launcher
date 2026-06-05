@@ -12,5 +12,5 @@ public abstract class Flyable {
 		p_tower.register(this);
 	}
 
-	public abstract String getName();
+	public abstract String getInfo();
 }

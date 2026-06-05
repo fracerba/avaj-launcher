@@ -1,6 +1,7 @@
 package it.firenze42.avaj.aircraft;
 
 import it.firenze42.avaj.simulator.Coordinates;
+import it.firenze42.avaj.weather.Logger;
 
 public class Aircraft extends Flyable{
 	protected long id;
@@ -15,15 +16,15 @@ public class Aircraft extends Flyable{
 
 	public void updateConditions() {}
 
-	public String getName() {
+	public String getInfo() {
 		return this.getClass().getSimpleName() + "#" + this.name + "(" + this.id + ")";
 	}
 
 	protected void printLog(String message) {	
-		this.weatherTower.printMessage(this.getName() + ": " + message);
+		Logger.getLogger().printMessage(this.getInfo() + ": " + message);
 	}
 
 	protected void printLanding() {
-		this.weatherTower.printMessage(this.getName() + " landing.");
+		Logger.getLogger().printMessage(this.getInfo() + " landing.");
 	}
 }
