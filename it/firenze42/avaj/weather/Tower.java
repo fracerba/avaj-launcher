@@ -19,8 +19,7 @@ public class Tower {
 	}
 
 	protected void conditionChanged() {
-		for (Flyable flyable : new java.util.ArrayList<>(observers)) {
+		for (Flyable flyable : new java.util.ArrayList<>(observers))
 			flyable.updateConditions();
-		}
 	}
 }

@@ -14,6 +14,7 @@ import it.firenze42.avaj.exceptions.InvalidAircraftTypeException;
 public class Simulator {
 	private static void printError(String message) {
 		System.out.println("Error: " + message);
+		System.exit(1);
 	}
 
 	private static String checkFile(File file) {
@@ -30,17 +31,15 @@ public class Simulator {
 
 	public static void main(String[] args) {
 		if (args.length != 1) {
-			printError("Invalid number of arguments.");
+			System.out.println("Error: Invalid number of arguments.");
 			System.out.println("Usage: java Simulator <scenario_file>");
 			return;
 		}
 
 		File file = new File (args[0]);
 		String error = checkFile(file);
-		if (error != null) {
+		if (error != null)
 			printError(error);
-			return;
-		}
 
 		AircraftFactory factory = AircraftFactory.getFactory();
 		long simulations = 0;
@@ -50,13 +49,10 @@ public class Simulator {
 			if (read.hasNextLine()) {
 				try {
 					simulations = Long.parseLong(read.nextLine().trim());
-					if (simulations <= 0) {
+					if (simulations <= 0)
 						printError("Number of simulations must be a positive number.");
-						return;
-					}
 				} catch (NumberFormatException e) {
 					printError("Missing or Invalid number of simulations.");
-					return;
 				}
 			}
 			while (read.hasNextLine()) {
@@ -65,10 +61,9 @@ public class Simulator {
 					continue;
 				try {
 					String[] parts = line.split("\\s+");
-					if (parts.length != 5) {
+					if (parts.length != 5)
 						printError("Invalid scenario line: \"" + line + "\"");
-						return;
-					}
+
 					String type = parts[0];
 					String name = parts[1];
 
@@ -80,29 +75,23 @@ public class Simulator {
 					flyables.add(factory.newAircraft(type, name, coordinates));
 				} catch (NumberFormatException e) {
 					printError("Invalid coordinates in line: \"" + line + "\"");
-					return;
 				} catch (InvalidAircraftTypeException e) {
 					printError(e.getMessage() + " in line: \"" + line + "\"");
-					return;
 				} catch (RuntimeException e) {
 					printError("Invalid coordinates in line: \"" + line + "\" (" + e.getMessage() + ")");
-					return;
 				}
 			}
 		} catch (Exception e) {
 			printError(e.getMessage());
-			return;
 		}
 
 		try (FileWriter writer = new FileWriter("simulation.txt")) {
 			WeatherTower weatherTower = new WeatherTower();
 			Logger.getLogger().init(writer);
-			for (Flyable flyable : flyables) {
+			for (Flyable flyable : flyables)
 				flyable.registerTower(weatherTower);
-			}
-			for (long i = 0; i < simulations; i++) {
+			for (long i = 0; i < simulations; i++) 
 				weatherTower.changeWeather();
-			}
 		} catch (IOException e) {
 			System.out.println("Error creating simulation file: " + e.getMessage());
 		}

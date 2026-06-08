@@ -8,3 +8,4 @@ Helicopter H3 928 218 99
 Helicopter H4 431 323 54
 JetPlane J1 256 453 32
 JetPlane J2 115 924 68
+JetPlane J3 99 1111 96
