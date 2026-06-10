@@ -32,9 +32,7 @@ public class Balloon extends Aircraft {
 				this.coordinates.setHeight(-15);
 				break;
 		}
-		if (this.coordinates.getHeight() == 0) {
-			printLanding();
-			this.weatherTower.unregister(this);
-		}
+		if (this.coordinates.getHeight() == 0)
+			landingProcedure();
 	}
 }

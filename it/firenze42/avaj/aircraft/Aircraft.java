@@ -24,7 +24,8 @@ public class Aircraft extends Flyable{
 		Logger.getLogger().printMessage(this.getInfo() + ": " + message);
 	}
 
-	protected void printLanding() {
+	protected void landingProcedure() {
 		Logger.getLogger().printMessage(this.getInfo() + " landing.");
+		this.weatherTower.unregister(this);
 	}
 }

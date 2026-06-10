@@ -90,10 +90,10 @@ public class Simulator {
 			Logger.getLogger().init(writer);
 			for (Flyable flyable : flyables)
 				flyable.registerTower(weatherTower);
-			for (long i = 0; i < simulations; i++) 
+			for (long i = 0; i < simulations && weatherTower.getFlyableCount() > 0; i++) 
 				weatherTower.changeWeather();
 		} catch (IOException e) {
-			System.out.println("Error creating simulation file: " + e.getMessage());
+			printError("Error creating simulation file: " + e.getMessage());
 		}
 		return;
 	}

@@ -22,4 +22,8 @@ public class Tower {
 		for (Flyable flyable : new java.util.ArrayList<>(observers))
 			flyable.updateConditions();
 	}
+
+	public int getFlyableCount() {
+		return observers.size();
+	}
 }
